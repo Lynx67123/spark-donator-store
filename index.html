@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181719">
+  <title>Spark Donator Store</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWFkM2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNhYjU4ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MDI0YmIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cGF0aCBkPSJNNTUgMjAgMzkgMjJjLTEtNi00LTgtMTAtOC01IDAtOCAyLTggNSAwIDEwIDM2IDQgMzYgMjUgMCAxMi0xMCAxOS0yNyAxOUMxMyA2MyA0IDU1IDMgNDJsMTctMmMxIDcgNSAxMSAxMiAxMSA2IDAgMTAtMiAxMC02IDAtMTAtMzYtNS0zNi0yNUM2IDggMTUgMSAzMSAxYzE1IDAgMjMgNyAyNCAxOVoiIGZpbGw9InVybCgjcykiIHN0cm9rZT0iI2Q3YWFmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Arial,Segoe UI,sans-serif;background:#181819;color:#e5e3e7;--muted:#89868e;--accent:#bb81ff}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -25%,#34303a 0%,transparent 55%),#181819}
+.starfield{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMzYwIDI0MCI+CiAgPGcgZmlsbD0iI2I5YjViOSI+CiAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIxLjQiIG9wYWNpdHk9Ii40OCIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iNzQiIHI9IjIuNCIgb3BhY2l0eT0iLjQzIi8+CiAgICA8Y2lyY2xlIGN4PSIxMzEiIGN5PSIxNSIgcj0iMSIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIGN4PSIxODciIGN5PSI1MyIgcj0iMS45IiBvcGFjaXR5PSIuMyIvPgogICAgPGNpcmNsZSBjeD0iMjUxIiBjeT0iMzEiIHI9IjMiIG9wYWNpdHk9Ii4zNCIvPjxjaXJjbGUgY3g9IjMyMiIgY3k9IjgyIiByPSIxLjUiIG9wYWNpdHk9Ii40MiIvPgogICAgPGNpcmNsZSBjeD0iMzMiIGN5PSIxNDUiIHI9IjIuOCIgb3BhY2l0eT0iLjM2Ii8+PGNpcmNsZSBjeD0iMTAyIiBjeT0iMTgzIiByPSIxLjEiIG9wYWNpdHk9Ii41Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNTMiIGN5PSIxMjMiIHI9IjIiIG9wYWNpdHk9Ii4zMSIvPjxjaXJjbGUgY3g9IjIyOCIgY3k9IjE2NSIgcj0iMS4zIiBvcGFjaXR5PSIuNDYiLz4KICAgIDxjaXJjbGUgY3g9IjI5OSIgY3k9IjEzOSIgcj0iMi4yIiBvcGFjaXR5PSIuMzgiLz48Y2lyY2xlIGN4PSIzNDMiIGN5PSIyMTIiIHI9IjEuMSIgb3BhY2l0eT0iLjUiLz4KICAgIDxjaXJjbGUgY3g9IjU0IiBjeT0iMjIzIiByPSIxLjciIG9wYWNpdHk9Ii4yNyIvPjxjaXJjbGUgY3g9IjE5NiIgY3k9IjIxOCIgcj0iMi43IiBvcGFjaXR5PSIuMzIiLz4KICA8L2c+Cjwvc3ZnPgo=');opacity:.68}
+.topbar,main,dialog,#toast{position:relative;z-index:1}
+.topbar{height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;color:var(--muted);font-size:13px}
+.home{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}.home img{width:24px;height:24px}.home span:before{content:"← ";color:#aaa}
+nav{display:flex;align-items:center;gap:16px}button,a{font:inherit}button{cursor:pointer;color:inherit}nav button{background:none;border:0;padding:5px 0;color:var(--muted);font-size:13px}nav button:hover,.home:hover{color:#fff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#cart-count{background:#7d42bc;color:white;border-radius:20px;padding:2px 6px;font-size:10px}
+main{width:min(800px,calc(100% - 32px));margin:0 auto 60px;padding-top:1px}
+.section-title{font-size:18px;line-height:1.15;font-weight:750;color:#e5e4e6}
+.subtitle{font-size:13px;line-height:1.3;color:#86828a;margin-bottom:6px}
+.featured-card{display:flex;position:relative;width:100%;height:224px;border:1px solid #6c4479;border-radius:6px;overflow:hidden;text-align:left;background:radial-gradient(ellipse at 52% 12%,#843fa1 0%,#4a2457 43%,#30152d 100%);color:#f5eef9;padding:16px;align-items:flex-end;justify-content:space-between;transition:filter .2s}
+.featured-card:hover{filter:brightness(1.13)}
+.featured-card .gem{position:absolute;width:170px;height:145px;left:50%;top:18px;transform:translateX(-50%);filter:drop-shadow(0 6px 18px #24102d80)}
+.featured-copy,.featured-price{position:relative;z-index:1}.featured-copy strong{display:block;font-size:18px;text-transform:uppercase}.featured-copy small{font-size:13px;color:#e0d3e2}.featured-price{font-size:15px;font-weight:700}
+.all-offers{margin-top:17px}
+.offer-row{border:0;width:100%;background:#242425;display:flex;align-items:center;text-align:left;gap:9px;padding:8px;border-radius:4px;color:#e1dfe3;min-height:57px}
+.offer-row:hover{background:#303033}.offer-icon{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,#40244e,#29232c);border-radius:4px}.offer-icon img{width:29px;height:27px}
+.offer-copy{flex:1;min-width:0}.offer-copy strong{font-size:15px;font-weight:600;display:block}.offer-copy small{display:block;font-size:12px;color:#99949c}.offer-price{font-weight:650;font-size:15px;padding-right:2px;white-space:nowrap}
+.store-status{font-size:11px;color:#817d85;margin-top:16px}
+.panel{position:fixed;z-index:3;width:min(450px,calc(100% - 28px));max-height:88vh;overflow:auto;background:#232125;color:#ede9ef;border:1px solid #52465b;border-radius:9px;padding:0;box-shadow:0 20px 70px #0009}
+.panel::backdrop{background:#0b0a0caa;backdrop-filter:blur(4px)}
+.panel-body{padding:21px}.panel-head,.panel-line{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{margin:0;font-size:21px}.panel p{color:#aaa3ae;line-height:1.5}.panel-line{border-bottom:1px solid #ffffff15;padding:12px 0}
+.close,.secondary{background:#ffffff0b;border:1px solid #ffffff20;border-radius:6px;padding:7px 11px}.primary{background:#a96bec;color:#170b22;border:0;border-radius:6px;padding:11px 15px;font-weight:700;width:100%;margin-top:12px}.primary:disabled{opacity:.5;cursor:not-allowed}
+.pay-options{display:grid;gap:8px;margin:12px 0}.pay-option{display:flex;gap:8px;align-items:center;background:#ffffff09;border:1px solid #ffffff1a;border-radius:6px;padding:10px}.panel input:not([type=radio]){width:100%;background:#181719;color:#fff;border:1px solid #ffffff27;padding:9px;border-radius:5px;margin:4px 0 8px}.notice{font-size:12px;color:#aaa1af}.error{color:#ffb5c5!important}
+#toast{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);background:#34243e;border:1px solid #74508c;padding:9px 15px;border-radius:7px;display:none}
+@media(max-width:600px){.topbar{padding:0 12px;height:55px}.home span{display:none}nav{gap:10px}.featured-card{height:200px}.featured-card .gem{width:130px;height:110px}.section-title{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.starfield{animation:drift 45s linear infinite}@keyframes drift{to{background-position:360px 240px}}}
+
+</style>
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="home" href="#store" aria-label="Spark Store Startseite"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWFkM2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNhYjU4ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MDI0YmIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cGF0aCBkPSJNNTUgMjAgMzkgMjJjLTEtNi00LTgtMTAtOC01IDAtOCAyLTggNSAwIDEwIDM2IDQgMzYgMjUgMCAxMi0xMCAxOS0yNyAxOUMxMyA2MyA0IDU1IDMgNDJsMTctMmMxIDcgNSAxMSAxMiAxMSA2IDAgMTAtMiAxMC02IDAtMTAtMzYtNS0zNi0yNUM2IDggMTUgMSAzMSAxYzE1IDAgMjMgNyAyNCAxOVoiIGZpbGw9InVybCgjcykiIHN0cm9rZT0iI2Q3YWFmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPgo=" alt=""> <span>back to home</span></a>
+    <nav aria-label="Store Navigation">
+      <button id="redeem-open">◇ <span>redeem</span></button>
+      <button id="cart-open">▣ <span>cart</span> <b id="cart-count" hidden>0</b></button>
+      <button id="orders-open">▤ <span>my purchases</span></button>
+    </nav>
+  </header>
+  <main id="store">
+    <section>
+      <div class="section-title">MOST POPULAR OFFERS</div>
+      <div class="subtitle">Spark featured offers</div>
+      <div id="featured"></div>
+    </section>
+    <section class="all-offers">
+      <div class="section-title">ALL OFFERS</div>
+      <div class="subtitle">Support Spark and unlock rewards in Project Spark</div>
+      <div id="offers"></div>
+    </section>
+    <p id="store-status" class="store-status"></p>
+  </main>
+  <dialog id="panel" class="panel"><div id="panel-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+const GEM = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTUwIj4KICA8cGF0aCBmaWxsPSIjZTFjY2U5IiBkPSJNNDcgNmg4NmM1IDAgOCAyIDExIDZsMzAgNDBjNCA1IDQgOSAwIDE0bC03OCA3OGMtNiA2LTEwIDYtMTYgMEw2IDY2Yy00LTUtNC05IDAtMTRsMzAtNDBjMy00IDYtNiAxMS02WiIvPgo8L3N2Zz4K";
+// Optional HTTPS-Links zu vom Händler eingerichteten Zahlungsseiten.
+const paymentLinks = {paypal:"", paysafecard:""};
+const pack = {name:"Sparks Full Locker",description:"Full locker in project spark",price:299};
+const $ = id => document.getElementById(id);
+let inCart = false, timer;
+try { inCart=localStorage.getItem("spark-cart")==="yes"; } catch {}
+const price = () => (pack.price/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+function save() {
+  try {localStorage.setItem("spark-cart",inCart?"yes":"no");} catch {}
+  $("cart-count").hidden=!inCart;
+  $("cart-count").textContent=inCart?"1":"0";
+}
+function toast(message) {
+  $("toast").textContent=message; $("toast").style.display="block";
+  clearTimeout(timer); timer=setTimeout(()=>$("toast").style.display="none",2600);
+}
+function panel(title,content) {
+  $("panel-content").innerHTML='<div class="panel-body"><div class="panel-head"><h2>'+title+
+    '</h2><button class="close" data-action="close" aria-label="Close">×</button></div>'+content+'</div>';
+  if (!$("panel").open) $("panel").showModal();
+}
+function detail() {
+  panel(pack.name,'<p>'+pack.description+'</p><div class="panel-line"><strong>Price</strong><strong>'+price()+
+    '</strong></div><button class="primary" data-action="add">Add to cart</button>');
+}
+function cart() {
+  panel("Cart",inCart?'<div class="panel-line"><span>'+pack.name+'</span><strong>'+price()+
+    '</strong></div><button class="secondary" data-action="remove">Remove</button><button class="primary" data-action="checkout">Checkout</button>':
+    '<p>Your cart is empty.</p><button class="primary" data-action="close">Back to store</button>');
+}
+function checkout() {
+  panel("Checkout",'<p>'+pack.name+' · <strong>'+price()+'</strong></p><div class="pay-options">' +
+    '<label class="pay-option"><input type="radio" name="method" value="paypal" checked> PayPal</label>' +
+    '<label class="pay-option"><input type="radio" name="method" value="paysafecard"> paysafecard</label></div>' +
+    '<p class="notice" id="payment-note"></p><button class="primary" data-action="pay">Continue</button>');
+  updateNote();
+}
+function method(){return document.querySelector('input[name="method"]:checked')?.value || "paypal";}
+function updateNote() {
+  if ($("payment-note")) $("payment-note").textContent=paymentLinks[method()] ?
+    "You will continue to the payment provider." : "Preview only. This payment method has not been connected.";
+}
+document.addEventListener("change",e=>{if(e.target.name==="method") updateNote();});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-action]"); if(!b)return;
+  switch(b.dataset.action) {
+    case "close": $("panel").close();break;
+    case "detail": detail();break;
+    case "add": inCart=true;save();$("panel").close();toast("Added to cart.");break;
+    case "remove": inCart=false;save();cart();break;
+    case "checkout": checkout();break;
+    case "pay": {
+      const link=paymentLinks[method()];
+      if (link && /^https:\/\//i.test(link)) location.assign(link);
+      else panel("Payment unavailable",'<p>PayPal and paysafecard need merchant payment links before real payments can be accepted.</p><button class="primary" data-action="close">Close</button>');
+      break;
+    }
+  }
+});
+$("featured").innerHTML='<button class="featured-card" data-action="detail"><img class="gem" src="'+GEM+'" alt="">' +
+  '<span class="featured-copy"><strong>'+pack.name+'</strong><small>'+pack.description+'</small></span><span class="featured-price">'+price()+'</span></button>';
+$("offers").innerHTML='<button class="offer-row" data-action="detail"><span class="offer-icon"><img src="'+GEM+'" alt=""></span>' +
+  '<span class="offer-copy"><strong>'+pack.name+'</strong><small>'+pack.description+'</small></span><span class="offer-price">'+price()+'</span></button>';
+$("cart-open").addEventListener("click",cart);
+$("orders-open").addEventListener("click",()=>panel("My purchases",'<p>Purchase history is available after connecting the store server.</p>'));
+$("redeem-open").addEventListener("click",()=>panel("Redeem",'<p>Code redemption requires the store server.</p>'));
+$("store-status").textContent="Preview store · Payments are not connected";
+save();
+
+</script>
+</body>
+</html>
